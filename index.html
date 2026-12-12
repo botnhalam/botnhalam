@@ -3,12 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bot Nhà Làm - Lithium, Fishing, Nhà Cái KSHOP & Counting</title>
+    <title>Bot Nhà Làm - Lithium, Nhà Cái KSHOP, Counting &amp; Fishing</title>
     <style>
         :root {
             --bg-dark: #1e1f22;
             --bg-card: #2b2d31;
             --bg-hover: #35373c;
+            --border-subtle: #383a40;
             --blurple: #5865F2;
             --blurple-hover: #4752C4;
             --green: #23a55a;
@@ -16,23 +17,26 @@
             --text-muted: #b5bac1;
         }
 
-        * {
+        *, *::before, *::after {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
         body {
             background-color: var(--bg-dark);
             color: var(--text-main);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
 
         /* Navbar */
         header {
             background-color: var(--bg-card);
-            padding: 1rem 5%;
+            padding: 0.9rem 5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -41,16 +45,16 @@
             top: 0;
             z-index: 100;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 12px;
         }
 
         .logo {
-            font-size: 1.4rem;
-            font-weight: bold;
+            font-size: 1.35rem;
+            font-weight: 700;
             color: var(--text-main);
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
         }
 
         .logo span {
@@ -60,57 +64,62 @@
         nav {
             display: flex;
             flex-wrap: wrap;
-            gap: 15px;
+            gap: 8px;
         }
 
         nav button {
             background: none;
             border: none;
+            border-bottom: 2px solid transparent;
             color: var(--text-muted);
-            font-size: 1rem;
+            font-size: 0.95rem;
             cursor: pointer;
             font-weight: 600;
-            transition: color 0.2s;
-            padding: 5px 8px;
+            transition: color 0.2s, border-color 0.2s;
+            padding: 6px 10px;
         }
 
-        nav button:hover, nav button.active {
+        nav button:hover,
+        nav button.active {
             color: var(--text-main);
-            border-bottom: 2px solid var(--blurple);
+            border-bottom-color: var(--blurple);
         }
 
         /* Container */
         .container {
-            max-width: 1150px;
+            flex: 1;
+            width: 100%;
+            max-width: 1120px;
             margin: 0 auto;
-            padding: 3rem 20px;
+            padding: 2.5rem 20px;
         }
 
         .hero {
             text-align: center;
-            margin-bottom: 3.5rem;
+            margin-bottom: 2.75rem;
         }
 
         .hero h1 {
-            font-size: 2.6rem;
-            margin-bottom: 1rem;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            margin-bottom: 0.85rem;
+            line-height: 1.25;
         }
 
         .hero p {
             color: var(--text-muted);
-            font-size: 1.1rem;
-            max-width: 680px;
+            font-size: 1.02rem;
+            max-width: 720px;
             margin: 0 auto;
         }
 
-        /* Bot Cards Grid (2x2 cân đối cho 4 bot) */
+        /* Bot Cards Grid */
         .bot-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
-            gap: 25px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
         }
 
-        @media (max-width: 500px) {
+        @media (max-width: 768px) {
             .bot-grid {
                 grid-template-columns: 1fr;
             }
@@ -119,85 +128,93 @@
         .bot-card {
             background-color: var(--bg-card);
             border-radius: 12px;
-            padding: 25px;
+            padding: 24px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            border: 1px solid #383a40;
-            transition: transform 0.2s, background-color 0.2s;
+            border: 1px solid var(--border-subtle);
+            transition: transform 0.2s, background-color 0.2s, border-color 0.2s;
         }
 
         .bot-card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-4px);
             background-color: var(--bg-hover);
+            border-color: #4a4d55;
         }
 
         .bot-header {
             display: flex;
             align-items: center;
-            gap: 15px;
-            margin-bottom: 15px;
+            gap: 14px;
+            margin-bottom: 14px;
         }
 
         .bot-icon {
-            width: 55px;
-            height: 55px;
+            width: 52px;
+            height: 52px;
             border-radius: 50%;
             background-color: var(--blurple);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.6rem;
-            font-weight: bold;
+            font-size: 1.5rem;
             flex-shrink: 0;
         }
 
         .bot-title h2 {
-            font-size: 1.3rem;
+            font-size: 1.25rem;
+            line-height: 1.3;
         }
 
         .badge {
             display: inline-block;
-            background-color: #23a55a25;
+            background-color: rgba(35, 165, 90, 0.16);
             color: var(--green);
             font-size: 0.75rem;
             padding: 2px 8px;
-            border-radius: 4px;
-            font-weight: bold;
+            border-radius: 999px;
+            font-weight: 700;
+            margin-top: 4px;
         }
 
         .bot-desc {
             color: var(--text-muted);
-            font-size: 0.95rem;
-            margin-bottom: 20px;
+            font-size: 0.94rem;
+            margin-bottom: 16px;
         }
 
         .features {
             list-style: none;
-            margin-bottom: 25px;
+            margin-bottom: 22px;
             font-size: 0.9rem;
             color: var(--text-main);
         }
 
         .features li {
-            margin-bottom: 8px;
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 7px;
         }
 
         .features li::before {
-            content: "✓ ";
+            content: "✓";
+            position: absolute;
+            left: 0;
             color: var(--green);
-            font-weight: bold;
+            font-weight: 700;
         }
 
         .invite-btn {
-            display: block;
+            display: inline-block;
+            width: 100%;
             text-align: center;
             background-color: var(--blurple);
-            color: white;
+            color: #fff;
             text-decoration: none;
-            padding: 12px;
+            padding: 11px 16px;
             border-radius: 8px;
-            font-weight: bold;
+            font-weight: 700;
+            font-size: 0.95rem;
             transition: background-color 0.2s;
         }
 
@@ -208,9 +225,9 @@
         /* Legal & Support Box */
         .legal-box {
             background-color: var(--bg-card);
-            padding: 35px;
+            padding: 32px;
             border-radius: 12px;
-            border: 1px solid #383a40;
+            border: 1px solid var(--border-subtle);
             display: none;
         }
 
@@ -219,39 +236,73 @@
         }
 
         .legal-box h2 {
-            color: var(--blurple);
-            margin-bottom: 15px;
-            border-bottom: 1px solid #383a40;
-            padding-bottom: 10px;
+            color: var(--text-main);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            border-bottom: 1px solid var(--border-subtle);
+            padding-bottom: 12px;
+        }
+
+        .legal-box .updated-at {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            margin-bottom: 18px;
         }
 
         .legal-box h3 {
             margin-top: 20px;
             margin-bottom: 8px;
+            font-size: 1.1rem;
             color: var(--text-main);
         }
 
-        .legal-box p, .legal-box ul {
+        .legal-box p {
             color: var(--text-muted);
-            margin-bottom: 15px;
-            padding-left: 20px;
+            margin-bottom: 12px;
+        }
+
+        .legal-box ul {
+            color: var(--text-muted);
+            margin-bottom: 14px;
+            padding-left: 22px;
+        }
+
+        .legal-box li {
+            margin-bottom: 6px;
         }
 
         .support-link-box {
             background-color: var(--bg-dark);
-            border: 1px solid #383a40;
+            border: 1px solid var(--border-subtle);
             padding: 20px;
-            border-radius: 8px;
+            border-radius: 10px;
             margin: 20px 0;
+        }
+
+        .support-link-box p {
+            color: var(--text-main);
+            font-size: 1rem;
+            margin-bottom: 14px;
+        }
+
+        .support-link-box a.text-link {
+            color: #8ea1e1;
+            text-decoration: underline;
+            word-break: break-all;
+        }
+
+        .invite-btn.btn-auto {
+            width: auto;
+            min-width: 240px;
         }
 
         footer {
             text-align: center;
-            padding: 2rem;
+            padding: 1.5rem 20px;
             color: var(--text-muted);
             font-size: 0.9rem;
-            border-top: 1px solid #2b2d31;
-            margin-top: 4rem;
+            border-top: 1px solid var(--bg-card);
+            margin-top: 2rem;
         }
     </style>
 </head>
@@ -259,25 +310,25 @@
 
     <header>
         <div class="logo">🤖 <span>Bot</span> Nhà Làm</div>
-        <nav>
-            <button class="active" onclick="showTab('home', this)">Danh sách Bot</button>
-            <button onclick="showTab('tos', this)">Điều khoản dịch vụ</button>
-            <button onclick="showTab('privacy', this)">Chính sách bảo mật</button>
-            <button onclick="showTab('support', this)">Hỗ trợ</button>
+        <nav aria-label="Điều hướng chính">
+            <button type="button" class="active" onclick="showTab('home', this)">Danh sách Bot</button>
+            <button type="button" onclick="showTab('tos', this)">Điều khoản dịch vụ</button>
+            <button type="button" onclick="showTab('privacy', this)">Chính sách bảo mật</button>
+            <button type="button" onclick="showTab('support', this)">Hỗ trợ</button>
         </nav>
     </header>
 
-    <div class="container">
+    <main class="container">
         <!-- TAB 1: DANH SÁCH BOT -->
-        <div id="home" class="tab-content">
+        <section id="home" class="tab-content">
             <div class="hero">
-                <h1>Bộ Công Cụ Quản Lý & Giải Trí Discord</h1>
-                <p>Hệ thống 4 bot tốt nhì Việt Nam không tốt nhất được vì không có tài liệu chứng minh hoạt động độc lập, ổn định 24/7 giúp tối ưu hóa việc quản trị thành viên, chào đón người mới, tổ chức sự kiện và tăng tương tác cho server của bạn.</p>
+                <h1>Bộ Công Cụ Quản Lý &amp; Giải Trí Discord</h1>
+                <p>Hệ thống 4 bot hoạt động độc lập, ổn định 24/7 giúp tối ưu hóa việc quản trị thành viên, minigame tương tác và giải trí cho máy chủ Discord của bạn.</p>
             </div>
 
             <div class="bot-grid">
                 <!-- BOT 1: LITHIUM -->
-                <div class="bot-card">
+                <article class="bot-card">
                     <div>
                         <div class="bot-header">
                             <div class="bot-icon">🛡️</div>
@@ -286,20 +337,19 @@
                                 <span class="badge">● Online 24/7</span>
                             </div>
                         </div>
-                        <p class="bot-desc">Bot quản trị viên chuyên nghiệp với đầy đủ công cụ kiểm soát kỷ luật và hỗ trợ đa ngôn ngữ Anh - Việt.</p>
+                        <p class="bot-desc">Bot quản trị viên với đầy đủ công cụ kiểm soát kỷ luật và hỗ trợ song ngữ Việt - Anh.</p>
                         <ul class="features">
                             <li>Hệ thống Warn, Mute, Kick, Ban lưu lịch sử chi tiết</li>
-                            <li>Hỗ trợ song ngữ Tiếng Việt & English</li>
-                            <li>Tùy chỉnh kênh Log & tạo thông báo Embed</li>
+                            <li>Hỗ trợ song ngữ Tiếng Việt &amp; English</li>
+                            <li>Tùy chỉnh kênh Log &amp; tạo thông báo Embed</li>
                             <li>Kiểm tra lịch sử vi phạm theo ID</li>
                         </ul>
                     </div>
-                    <!-- THAY LINK MỜI BOT LITHIUM VÀO ĐÂY -->
-                    <a href="https://discord.com/oauth2/authorize?client_id=1566329003361701898&permissions=8&integration_type=0&scope=bot" target="_blank" class="invite-btn">➕ Mời Lithium vào Server</a>
-                </div>
+                    <a href="https://discord.com/oauth2/authorize?client_id=1566329003361701898&permissions=8&integration_type=0&scope=bot" target="_blank" rel="noopener noreferrer" class="invite-btn">➕ Mời Lithium vào Server</a>
+                </article>
 
-                <!-- BOT 2: WELCOME -->
-                <div class="bot-card">
+                <!-- BOT 2: NHÀ CÁI KSHOP -->
+                <article class="bot-card">
                     <div>
                         <div class="bot-header">
                             <div class="bot-icon" style="background-color: #9b59b6;">💰</div>
@@ -308,115 +358,112 @@
                                 <span class="badge">● Online 24/7</span>
                             </div>
                         </div>
-                        <p class="bot-desc">Hệ thống minigames hoàn toàn tự động và có thể chơi nhiều người cùng lúc.</p>
+                        <p class="bot-desc">Hệ thống minigame tự động hỗ trợ nhiều người chơi cùng lúc, giúp tăng tương tác cho server.</p>
                         <ul class="features">
-                            <li>Đơn vị tiền tệ độc quyền</li>
-                            <li>Nhiều minigames làm sôi động server</li>
-                            <li>Bot online 24/7 có thể chơi bất cứ lúc nào</li>
-                            <li>Chơi game nhanh chóng qua lệnh Slash Command (/)</li>
+                            <li>Đơn vị tiền tệ riêng biệt cho máy chủ</li>
+                            <li>Nhiều minigame sôi động, dễ chơi</li>
+                            <li>Vận hành liên tục 24/7</li>
+                            <li>Thao tác nhanh gọn qua Slash Command (/)</li>
+                        </ul>
                     </div>
-     
-                    <!-- THAY LINK MỜI BOT Nhà Cái KSHOP VÀO ĐÂY -->
-                    <a href="https://discord.com/oauth2/authorize?client_id=1571506509270098020&permissions=139586824192&integration_type=0&scope=bot" target="_blank" class="invite-btn">➕ Mời Nhà Cái KSHOP vào Server</a>
-                </div>
-                
+                    <a href="https://discord.com/oauth2/authorize?client_id=1571506509270098020&permissions=139586824192&integration_type=0&scope=bot" target="_blank" rel="noopener noreferrer" class="invite-btn">➕ Mời Nhà Cái KSHOP vào Server</a>
+                </article>
+
                 <!-- BOT 3: COUNTING -->
-                <div class="bot-card">
+                <article class="bot-card">
                     <div>
                         <div class="bot-header">
-                            <div class="bot-icon" style="background-color: #2ecc71;">🔢</div>
+                            <div class="bot-icon" style="background-color: #23a55a;">🔢</div>
                             <div class="bot-title">
                                 <h2>Counting Bot</h2>
                                 <span class="badge">● Online 24/7</span>
                             </div>
                         </div>
-                        <p class="bot-desc">Minigame đếm số giúp khuấy động kênh chat, thử thách sự tập trung và tinh thần đồng đội của các thành viên.</p>
+                        <p class="bot-desc">Minigame đếm số giúp khuấy động kênh chat, thử thách sự tập trung và phối hợp của thành viên.</p>
                         <ul class="features">
                             <li>Thiết lập kênh đếm số riêng biệt cho từng server</li>
-                            <li>Tự động phát hiện đếm sai hoặc đếm 2 lần liên tiếp</li>
-                            <li>Lưu kỷ lục điểm số cao nhất của server</li>
+                            <li>Tự động phát hiện đếm sai hoặc đếm lặp liên tiếp</li>
+                            <li>Lưu tiến độ và dữ liệu riêng cho từng máy chủ</li>
                             <li>Phản hồi trực quan bằng biểu tượng cảm xúc</li>
                         </ul>
                     </div>
-                    <!-- THAY LINK MỜI BOT COUNTING VÀO ĐÂY -->
-                    <a href="https://discord.com/oauth2/authorize?client_id=1566295826760732733&permissions=2147551232&integration_type=0&scope=bot" target="_blank" class="invite-btn">➕ Mời Counting Bot vào Server</a>
-                </div>
-                
-                 <!-- BOT 4: Fishing -->
-                <div class="bot-card">
+                    <a href="https://discord.com/oauth2/authorize?client_id=1566295826760732733&permissions=2147551232&integration_type=0&scope=bot" target="_blank" rel="noopener noreferrer" class="invite-btn">➕ Mời Counting Bot vào Server</a>
+                </article>
+
+                <!-- BOT 4: FISHING -->
+                <article class="bot-card">
                     <div>
                         <div class="bot-header">
-                            <div class="bot-icon" style="background-color: #2ecc71;">🎣</div>
+                            <div class="bot-icon" style="background-color: #1abc9c;">🎣</div>
                             <div class="bot-title">
                                 <h2>Fishing</h2>
                                 <span class="badge">● Online 24/7</span>
                             </div>
                         </div>
-                        
-                        <p class="bot-desc">Bot câu cá cho server Discord: câu cá, bán cá, lên cấp và thi đua bảng xếp hạng cùng bạn bè.</p>
+                        <p class="bot-desc">Bot câu cá cho server Discord: câu cá, bán cá, lên cấp và đua top bảng xếp hạng cùng bạn bè.</p>
                         <ul class="features">
-                        <li>🎣 Hơn 30 loài cá ở 3 khu vực: Sông, Hồ và Biển</li>
-                        <li>🛒 Cửa hàng cần câu, mồi, nâng cấp và thuyền</li>
-                        <li>📈 Lên cấp nhận thưởng, có bảng xếp hạng riêng cho từng server</li>
-                        <li>⚙️ Quản trị viên chọn kênh chơi bằng /setkenh, dùng /help để xem cách chơi</li>
+                            <li>Hơn 30 loài cá tại 3 khu vực: Sông, Hồ và Biển</li>
+                            <li>Cửa hàng cần câu, mồi, nâng cấp và thuyền</li>
+                            <li>Lên cấp nhận thưởng và bảng xếp hạng từng server</li>
+                            <li>Chọn kênh bằng <code>/setkenh</code>, xem hướng dẫn bằng <code>/help</code></li>
                         </ul>
                     </div>
-                    <!-- THAY LINK MỜI BOT COUNTING VÀO ĐÂY -->
-                    <a href="https://discord.com/oauth2/authorize?client_id=1572220028156252233&permissions=2251939400509504&integration_type=0&scope=bot" target="_blank" class="invite-btn">➕ Mời Fishing Bot vào Server</a>
-                </div>
-    
-        <!-- TAB 2: ĐIỀU KHOẢN DỊCH VỤ (TERMS OF SERVICE) -->
-        <div id="tos" class="legal-box">
+                    <a href="https://discord.com/oauth2/authorize?client_id=1572220028156252233&permissions=2251939400509504&integration_type=0&scope=bot" target="_blank" rel="noopener noreferrer" class="invite-btn">➕ Mời Fishing Bot vào Server</a>
+                </article>
+            </div>
+        </section>
+
+        <!-- TAB 2: ĐIỀU KHOẢN DỊCH VỤ -->
+        <section id="tos" class="legal-box">
             <h2>📜 Điều Khoản Dịch Vụ (Terms of Service)</h2>
-            <p>Cập nhật lần cuối: Tháng 11 năm 2026</p>
+            <p class="updated-at">Cập nhật lần cuối: Tháng 12 năm 2026</p>
 
             <h3>1. Chấp nhận điều khoản</h3>
-            <p>Bằng việc mời và sử dụng bất kỳ con bot nào trong hệ thống (Lithium Bot, Welcome Bot, Giveaway Bot, Counting Bot) vào máy chủ Discord của bạn, bạn đồng ý tuân thủ các điều khoản được nêu tại đây cũng như Điều khoản dịch vụ của Discord.</p>
+            <p>Bằng việc mời và sử dụng bất kỳ bot nào trong hệ thống (Lithium Bot, Nhà Cái KSHOP, Counting Bot, Fishing) vào máy chủ Discord của bạn, bạn đồng ý tuân thủ các điều khoản tại đây cũng như Điều khoản dịch vụ của Discord.</p>
 
             <h3>2. Quy định sử dụng hợp lệ</h3>
             <ul>
-                <li>Không sử dụng bot vào các mục đích spam, phá hoại máy chủ hoặc vi phạm pháp luật.</li>
-                <li>Không cố tình khai thác lỗ hổng, tấn công DDoS hoặc làm quá tải hệ thống máy chủ vận hành bot.</li>
-                <li>Quản trị viên máy chủ chịu trách nhiệm về nội dung hình ảnh banner, lời chào mừng và phân quyền hợp lý khi sử dụng các lệnh quản lý.</li>
+                <li>Không sử dụng bot cho mục đích spam, phá hoại máy chủ, lạm dụng lỗi hoặc vi phạm pháp luật.</li>
+                <li>Không cố tình khai thác lỗ hổng, tấn công hoặc gây quá tải cho máy chủ vận hành bot.</li>
+                <li>Quản trị viên máy chủ chịu trách nhiệm phân quyền hợp lý khi sử dụng các lệnh quản lý và cấu hình.</li>
             </ul>
 
             <h3>3. Giới hạn trách nhiệm</h3>
-            <p>Chúng tôi nỗ lực duy trì hệ thống hoạt động ổn định 24/7, tuy nhiên không chịu trách nhiệm đối với các gián đoạn dịch vụ bất khả kháng do bảo trì máy chủ hoặc sự cố từ phía API của Discord.</p>
-        </div>
+            <p>Chúng tôi duy trì hệ thống ổn định nhất có thể, tuy nhiên không chịu trách nhiệm đối với các gián đoạn dịch vụ do bảo trì, lỗi mạng hoặc thay đổi/sự cố từ phía Discord API.</p>
+        </section>
 
-        <!-- TAB 3: CHÍNH SÁCH BẢO MẬT (PRIVACY POLICY) -->
-        <div id="privacy" class="legal-box">
+        <!-- TAB 3: CHÍNH SÁCH BẢO MẬT -->
+        <section id="privacy" class="legal-box">
             <h2>🔒 Chính Sách Bảo Mật (Privacy Policy)</h2>
-            <p>Cập nhật lần cuối: Tháng 11 năm 2026</p>
+            <p class="updated-at">Cập nhật lần cuối: Tháng 12 năm 2026</p>
 
-            <h3>1. Dữ liệu chúng tôi thu thập</h3>
-            <p>Để các tính năng hoạt động chính xác, hệ thống chỉ lưu trữ các thông tin định danh cơ bản dưới dạng ID công khai của Discord:</p>
+            <h3>1. Dữ liệu chúng tôi lưu trữ</h3>
+            <p>Để các tính năng hoạt động đúng cấu hình theo từng server, hệ thống chỉ lưu các thông tin cần thiết:</p>
             <ul>
-                <li><strong>Server ID & Channel ID:</strong> Dùng để lưu cấu hình ngôn ngữ, kênh log, kênh chào mừng, banner, kênh đếm số và sự kiện giveaway.</li>
-                <li><strong>User ID & Lý do vi phạm:</strong> Chỉ lưu trữ khi quản trị viên sử dụng các lệnh kỷ luật (Warn, Mute, Ban) hoặc ghi nhận lượt đếm số.</li>
+                <li><strong>Server ID &amp; Channel ID:</strong> Lưu cài đặt ngôn ngữ, kênh log, kênh đếm số hoặc kênh trò chơi.</li>
+                <li><strong>User ID &amp; Dữ liệu tính năng:</strong> Lưu lịch sử Warn/Mute/Ban, điểm/lượt đếm số hoặc tiến độ trò chơi của người dùng trong server.</li>
             </ul>
 
             <h3>2. Cam kết bảo mật</h3>
-            <p>Chúng tôi tuyệt đối <strong>không</strong> thu thập tin nhắn riêng tư, mật khẩu, email hay bất kỳ thông tin cá nhân nhạy cảm nào của người dùng. Dữ liệu chỉ phục vụ cho hoạt động nội bộ của bot và không chia sẻ cho bất kỳ bên thứ ba nào.</p>
+            <p>Chúng tôi không thu thập mật khẩu, email hay tin nhắn riêng tư ngoài phạm vi tính năng của bot, và không chia sẻ dữ liệu của bạn cho bên thứ ba.</p>
 
             <h3>3. Yêu cầu xóa dữ liệu</h3>
-            <p>Nếu bạn muốn xóa toàn bộ dữ liệu cấu hình của máy chủ khỏi hệ thống, bạn chỉ cần kick bot khỏi máy chủ hoặc liên hệ trực tiếp với nhà phát triển qua kênh Hỗ trợ để được xóa thủ công.</p>
-        </div>
+            <p>Nếu bạn muốn xóa dữ liệu liên quan đến máy chủ của mình, hãy kick bot khỏi server hoặc liên hệ qua kênh Hỗ trợ để được hỗ trợ xử lý.</p>
+        </section>
 
         <!-- TAB 4: HỖ TRỢ -->
-        <div id="support" class="legal-box">
+        <section id="support" class="legal-box">
             <h2>💬 Trung Tâm Hỗ Trợ</h2>
-            <p>Nếu bạn gặp lỗi trong quá trình sử dụng, cần hướng dẫn thiết lập lệnh hoặc muốn đóng góp ý tưởng tính năng mới cho hệ thống Bot Nhà Làm, hãy liên hệ trực tiếp với chúng tôi.</p>
+            <p>Nếu bạn gặp lỗi trong quá trình sử dụng, cần hướng dẫn cài đặt hoặc muốn góp ý tính năng cho hệ thống Bot Nhà Làm, hãy tham gia máy chủ hỗ trợ bên dưới.</p>
 
             <div class="support-link-box">
-                <p style="color: var(--text-main); font-size: 1.1rem; margin-bottom: 12px; padding-left: 0;">
-                    <strong>Hỗ trợ tại:</strong> 
-                    <!-- THAY LINK DISCORD VÀO CẢ 2 CHỖ DƯỚI ĐÂY -->
-                    <a href="https://discord.gg/fCRXw2XmgH" target="_blank" style="color: var(--blurple); text-decoration: underline;">
+                <p>
+                    <strong>Discord Hỗ Trợ:</strong>
+                    <a href="https://discord.gg/fCRXw2XmgH" target="_blank" rel="noopener noreferrer" class="text-link">
                         https://discord.gg/fCRXw2XmgH
                     </a>
                 </p>
-                <a href="https://discord.gg/fCRXw2XmgH" target="_blank" class="invite-btn" style="max-width: 280px;">
+                <a href="https://discord.gg/fCRXw2XmgH" target="_blank" rel="noopener noreferrer" class="invite-btn btn-auto">
                     🚀 Tham gia Discord Hỗ Trợ
                 </a>
             </div>
@@ -424,11 +471,11 @@
             <h3>Các vấn đề thường được hỗ trợ:</h3>
             <ul>
                 <li>Hướng dẫn cấp quyền (Permissions) để bot hoạt động đầy đủ chức năng.</li>
-                <li>Xử lý lỗi không nhận lệnh Slash Command (`/`) hoặc lỗi cấu hình kênh welcome/đếm số.</li>
-                <li>Yêu cầu xóa dữ liệu server theo Chính sách bảo mật.</li>
+                <li>Xử lý lỗi phân quyền, thiếu quyền ở kênh hoặc cấu hình lệnh Slash Command (<code>/</code>).</li>
+                <li>Hỗ trợ kiểm tra hoặc xóa dữ liệu máy chủ theo Chính sách bảo mật.</li>
             </ul>
-        </div>
-    </div>
+        </section>
+    </main>
 
     <footer>
         © 2026 Bot Nhà Làm • Developed by Itz_Khang
@@ -436,20 +483,26 @@
 
     <script>
         function showTab(tabId, btnElement) {
-            document.getElementById('home').style.display = 'none';
+            const homeSection = document.getElementById('home');
             const legalBoxes = document.querySelectorAll('.legal-box');
-            legalBoxes.forEach(box => box.classList.remove('active'));
-
             const buttons = document.querySelectorAll('nav button');
-            buttons.forEach(btn => btn.classList.remove('active'));
+
+            homeSection.style.display = 'none';
+            legalBoxes.forEach((box) => box.classList.remove('active'));
+            buttons.forEach((btn) => btn.classList.remove('active'));
 
             if (tabId === 'home') {
-                document.getElementById('home').style.display = 'block';
+                homeSection.style.display = 'block';
             } else {
-                document.getElementById(tabId).classList.add('active');
+                const targetBox = document.getElementById(tabId);
+                if (targetBox) {
+                    targetBox.classList.add('active');
+                }
             }
 
-            btnElement.classList.add('active');
+            if (btnElement) {
+                btnElement.classList.add('active');
+            }
         }
     </script>
 </body>
