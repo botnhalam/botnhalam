@@ -580,28 +580,25 @@
         const STORAGE_KEY = 'bot_nha_lam_playlist_v1';
 
         const playlist = [
-            {
-                id: 'Từng Ngày Yêu Em',
-                title: 'Từng Ngày Yêu Em buitruonglinh',
-                artist: 'buitruonglinh',
-                cover: '',
-                src: 'Tung-Ngay-Yeu-Em-buitruonglinh
-                lyrics: [
-                    { t: 0, text: '♪ Sẵn sàng vào nhịp — bật beat và hát nhé ♪' },
-                    { t: 10, text: 'Đặt file MP3 vào thư mục audio/ trong repo GitHub' }
-                ]
-            },
-            {
-                id: 'EmmE (Em,Tôi) - ĐạtG x DuUyen',
-                title: 'EmmE (Em,Tôi) - ĐạtG x DuUyen',
-                artist: 'ĐạtG x DuUyen',
-                cover: '',
-                src: 'EmmE-(Em,Toi).mp3',
-                lyrics: [
-                    { t: 0, text: '♪ Track 2 — dùng nút ▲/▼ để đổi thứ tự ♪' }
-                ]
-            }
-        ];
+          const playlist = [
+            
+    {
+        id: 'emme',
+        title: 'EmmE (Em, Toi)',
+        artist: 'ĐatG-x-DuUyen',
+        cover: '',
+        src: './EmmE-(Em,Toi).mp3',
+        lyrics: [{ t: 0, text: '♪ Đang phát EmmE ♪' }]
+    },
+    {
+        id: 'tung-ngay-yeu-em',
+        title: 'Từng Ngày Yêu Em',
+        artist: 'buitruonglinh',
+        cover: '',
+        src: './Tung-Ngay-Yeu-Em-buitruonglinh.mp3',
+        lyrics: [{ t: 0, text: '♪ Đang phát Từng Ngày Yêu Em ♪' }]
+    }
+];
 
         const widget = document.getElementById('musicWidget');
         const expandBtn = document.getElementById('expandBtn');
