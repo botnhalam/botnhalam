@@ -31,7 +31,7 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            padding-bottom: 132px;
+            padding-bottom: 96px;
         }
 
         header {
@@ -170,71 +170,194 @@
             font-size: 0.9rem; border-top: 1px solid var(--bg-card); margin-top: 2rem;
         }
 
-        /* Music / Karaoke Dock */
-        .music-dock {
+        /* Floating Music Pill & Expanded Card */
+        .music-widget {
             position: fixed;
-            left: 0; right: 0; bottom: 0;
-            background: rgba(30, 31, 34, 0.97);
-            backdrop-filter: blur(8px);
-            border-top: 1px solid var(--border-subtle);
-            z-index: 200;
-            padding: 10px 5%;
+            left: 20px;
+            bottom: 20px;
+            z-index: 250;
+            max-width: min(440px, calc(100vw - 40px));
         }
 
-        .music-bar {
-            max-width: 1120px;
-            margin: 0 auto;
+        .music-pill {
             display: flex;
             align-items: center;
-            gap: 14px;
-            flex-wrap: wrap;
+            gap: 12px;
+            padding: 8px 16px 8px 10px;
+            border-radius: 999px;
+            background: rgba(29, 24, 46, 0.94);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(12px);
+            cursor: pointer;
+            color: var(--text-main);
         }
 
-        .track-meta { min-width: 180px; flex: 1; }
-        .track-title { font-weight: 700; font-size: 0.95rem; }
-        .lyric-line { color: #8ea1e1; font-size: 0.85rem; min-height: 1.2em; }
+        .music-widget.expanded .music-pill { display: none; }
 
-        .controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .cover-mini {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: var(--blurple);
+            display: grid;
+            place-items: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .pill-title {
+            font-size: 0.92rem;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 240px;
+        }
+
+        .eq-bars {
+            display: inline-flex;
+            align-items: flex-end;
+            gap: 2.5px;
+            height: 16px;
+            margin-left: auto;
+        }
+
+        .eq-bars span {
+            width: 3px;
+            height: 5px;
+            border-radius: 99px;
+            background: #e2e4f5;
+            transition: height 0.2s;
+        }
+
+        .music-widget.playing .eq-bars span {
+            animation: eqPulse 0.85s ease-in-out infinite;
+        }
+        .eq-bars span:nth-child(2) { animation-delay: 0.15s; height: 12px; }
+        .eq-bars span:nth-child(3) { animation-delay: 0.3s; height: 16px; }
+        .eq-bars span:nth-child(4) { animation-delay: 0.1s; height: 9px; }
+        .eq-bars span:nth-child(5) { animation-delay: 0.25s; height: 14px; }
+
+        @keyframes eqPulse {
+            0%, 100% { height: 4px; }
+            50% { height: 16px; }
+        }
+
+        .music-card {
+            display: none;
+            width: 390px;
+            max-width: calc(100vw - 40px);
+            padding: 18px;
+            border-radius: 22px;
+            background: rgba(24, 20, 38, 0.97);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(14px);
+        }
+
+        .music-widget.expanded .music-card { display: block; }
+
+        .card-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .cover-lg {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            object-fit: cover;
+            background: var(--blurple);
+            display: grid;
+            place-items: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .card-meta { flex: 1; min-width: 0; }
+        .card-title { font-weight: 700; font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .card-sub { color: var(--text-muted); font-size: 0.84rem; }
+        .lyric-line { color: #9fb0ff; font-size: 0.83rem; margin-bottom: 10px; min-height: 1.2em; }
+
+        .seek-row { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+        .time-txt { font-size: 0.78rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+        input[type="range"] { accent-color: var(--blurple); cursor: pointer; }
+        #seekBar { flex: 1; }
+        #volBar { width: 76px; }
+
+        .card-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
         .ctrl-btn {
-            background: var(--bg-card); color: var(--text-main);
-            border: 1px solid var(--border-subtle); border-radius: 8px;
-            padding: 7px 11px; cursor: pointer; font-weight: 700; font-size: 0.88rem;
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 8px 11px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.9rem;
         }
+
         .ctrl-btn:hover:not(:disabled) { background: var(--bg-hover); }
         .ctrl-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
-        .seek-wrap { display: flex; align-items: center; gap: 8px; flex: 2; min-width: 220px; }
-        input[type="range"] { accent-color: var(--blurple); cursor: pointer; }
-        #seekBar { flex: 1; }
-        #volBar { width: 84px; }
-        .time-txt { font-size: 0.8rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+        .play-main {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #fff;
+            color: #161322;
+            border: none;
+            font-size: 1.15rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .card-extra {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
 
         .playlist-drawer {
-            max-width: 1120px;
-            margin: 10px auto 0;
-            background: var(--bg-card);
+            margin-top: 10px;
+            background: var(--bg-dark);
             border: 1px solid var(--border-subtle);
-            border-radius: 10px;
+            border-radius: 12px;
             padding: 8px;
-            max-height: 220px;
+            max-height: 190px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
             gap: 6px;
         }
         .playlist-drawer[hidden] { display: none; }
+
         .pl-item {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            padding: 8px 10px;
+            padding: 7px 9px;
             border-radius: 8px;
-            background: var(--bg-dark);
+            background: var(--bg-card);
         }
-        .pl-item.active { border: 1px solid var(--blurple); }
-        .pl-title { flex: 1; cursor: pointer; font-size: 0.9rem; }
+        .pl-item.active { outline: 1px solid var(--blurple); }
+        .pl-title { flex: 1; cursor: pointer; font-size: 0.85rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .pl-actions { display: flex; gap: 4px; }
+        .pl-actions .ctrl-btn { padding: 4px 8px; font-size: 0.78rem; }
     </style>
 </head>
 <body>
@@ -380,30 +503,51 @@
 
     <footer>© 2026 Bot Nhà Làm • Developed by Itz_Khang</footer>
 
-    <aside class="music-dock" aria-label="Trình phát nhạc">
-        <div class="music-bar">
-            <div class="track-meta">
-                <div class="track-title" id="trackTitle">🎤 Chọn nhạc để hát</div>
-                <div class="lyric-line" id="lyricLine">Thêm file MP3 vào repo (ví dụ audio/beat1.mp3) hoặc bấm Nhạc máy</div>
+    <aside class="music-widget" id="musicWidget" aria-label="Trình phát nhạc">
+        <button type="button" class="music-pill" id="expandBtn" title="Mở trình phát nhạc">
+            <span class="cover-mini" id="pillCover">🎵</span>
+            <span class="pill-title" id="pillTitle">Chưa có nhạc</span>
+            <span class="eq-bars" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+            </span>
+        </button>
+
+        <div class="music-card">
+            <div class="card-top">
+                <div class="cover-lg" id="cardCover">🎵</div>
+                <div class="card-meta">
+                    <div class="card-title" id="cardTitle">Chưa có nhạc</div>
+                    <div class="card-sub" id="cardArtist">Bot Nhà Làm Music</div>
+                </div>
+                <button type="button" class="ctrl-btn" id="collapseBtn" title="Thu gọn">⌄</button>
             </div>
-            <div class="controls">
+
+            <div class="lyric-line" id="lyricLine">Đặt file MP3 vào audio/ hoặc bấm Nhạc máy</div>
+
+            <div class="seek-row">
+                <span class="time-txt" id="curTime">0:00</span>
+                <input type="range" id="seekBar" min="0" max="100" value="0" step="0.1">
+                <span class="time-txt" id="durTime">0:00</span>
+            </div>
+
+            <div class="card-controls">
                 <button type="button" class="ctrl-btn" id="prevBtn" title="Bài trước">⏮</button>
-                <button type="button" class="ctrl-btn" id="playBtn" title="Phát/Tạm dừng">▶</button>
+                <button type="button" class="play-main" id="playBtn" title="Phát/Tạm dừng">▶</button>
                 <button type="button" class="ctrl-btn" id="nextBtn" title="Bài tiếp">⏭</button>
-                <button type="button" class="ctrl-btn" id="toggleListBtn" title="Danh sách nhạc">📃</button>
+                <input type="range" id="volBar" min="0" max="1" step="0.05" value="0.8" title="Âm lượng">
+            </div>
+
+            <div class="card-extra">
+                <button type="button" class="ctrl-btn" id="toggleListBtn">📃 Danh sách &amp; đổi thứ tự</button>
                 <label class="ctrl-btn" style="display:inline-flex;align-items:center;gap:4px;">
                     📂 Nhạc máy
                     <input type="file" id="localAudioInput" accept="audio/*" hidden>
                 </label>
             </div>
-            <div class="seek-wrap">
-                <span class="time-txt" id="curTime">0:00</span>
-                <input type="range" id="seekBar" min="0" max="100" value="0" step="0.1">
-                <span class="time-txt" id="durTime">0:00</span>
-                <input type="range" id="volBar" min="0" max="1" step="0.05" value="0.8" title="Âm lượng">
-            </div>
+
+            <div class="playlist-drawer" id="playlistDrawer" hidden></div>
         </div>
-        <div class="playlist-drawer" id="playlistDrawer" hidden></div>
+
         <audio id="audioPlayer" preload="metadata"></audio>
     </aside>
 
@@ -437,24 +581,36 @@
 
         const playlist = [
             {
-                id: 'demo-1',
-                title: 'Beat Demo 1 (audio/beat1.mp3)',
+                id: 'bai-1',
+                title: 'Beat Demo 1',
+                artist: 'audio/beat1.mp3',
+                cover: '',
                 src: 'audio/beat1.mp3',
                 lyrics: [
                     { t: 0, text: '♪ Sẵn sàng vào nhịp — bật beat và hát nhé ♪' },
-                    { t: 8, text: 'Đặt file MP3 vào thư mục audio/ trong repo GitHub' }
+                    { t: 10, text: 'Đặt file MP3 vào thư mục audio/ trong repo GitHub' }
                 ]
             },
             {
-                id: 'demo-2',
-                title: 'Beat Demo 2 (audio/beat2.mp3)',
+                id: 'bai-2',
+                title: 'Beat Demo 2',
+                artist: 'audio/beat2.mp3',
+                cover: '',
                 src: 'audio/beat2.mp3',
                 lyrics: [
-                    { t: 0, text: '♪ Track 2 — dùng nút 📃 để đổi thứ tự bài ♪' }
+                    { t: 0, text: '♪ Track 2 — dùng nút ▲/▼ để đổi thứ tự ♪' }
                 ]
             }
         ];
 
+        const widget = document.getElementById('musicWidget');
+        const expandBtn = document.getElementById('expandBtn');
+        const collapseBtn = document.getElementById('collapseBtn');
+        const pillTitle = document.getElementById('pillTitle');
+        const cardTitle = document.getElementById('cardTitle');
+        const cardArtist = document.getElementById('cardArtist');
+        const pillCover = document.getElementById('pillCover');
+        const cardCover = document.getElementById('cardCover');
         const audio = document.getElementById('audioPlayer');
         const playBtn = document.getElementById('playBtn');
         const prevBtn = document.getElementById('prevBtn');
@@ -465,12 +621,12 @@
         const volBar = document.getElementById('volBar');
         const curTime = document.getElementById('curTime');
         const durTime = document.getElementById('durTime');
-        const trackTitle = document.getElementById('trackTitle');
         const lyricLine = document.getElementById('lyricLine');
         const localAudioInput = document.getElementById('localAudioInput');
 
         let trackIdx = 0;
         let currentLyrics = playlist[0].lyrics;
+        let userPaused = false;
 
         const fmt = (s) => {
             if (!Number.isFinite(s)) return '0:00';
@@ -478,6 +634,14 @@
             const sec = Math.floor(s % 60).toString().padStart(2, '0');
             return `${m}:${sec}`;
         };
+
+        function setCover(el, coverUrl, isMini) {
+            if (coverUrl) {
+                el.innerHTML = `<img src="${coverUrl}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:${isMini ? '50%' : '14px'};">`;
+            } else {
+                el.textContent = '🎵';
+            }
+        }
 
         function saveOrder() {
             try {
@@ -508,12 +672,16 @@
         function loadTrack(index, autoPlay = false) {
             trackIdx = (index + playlist.length) % playlist.length;
             const item = playlist[trackIdx];
-            trackTitle.textContent = `🎤 ${item.title}`;
+            pillTitle.textContent = `${item.title} — ${item.artist}`;
+            cardTitle.textContent = item.title;
+            cardArtist.textContent = item.artist;
+            setCover(pillCover, item.cover, true);
+            setCover(cardCover, item.cover, false);
             currentLyrics = item.lyrics || [];
             lyricLine.textContent = currentLyrics[0]?.text || '';
             if (item.src) {
                 audio.src = item.src;
-                if (autoPlay) {
+                if (autoPlay && !userPaused) {
                     audio.play().then(() => { playBtn.textContent = '⏸'; }).catch(() => {});
                 }
             }
@@ -543,6 +711,7 @@
                     </span>
                 `;
                 row.querySelector('.pl-title').addEventListener('click', () => {
+                    userPaused = false;
                     loadTrack(i, true);
                 });
                 const [upBtn, downBtn] = row.querySelectorAll('.pl-actions button');
@@ -552,19 +721,24 @@
             });
         }
 
+        expandBtn.addEventListener('click', () => widget.classList.add('expanded'));
+        collapseBtn.addEventListener('click', () => widget.classList.remove('expanded'));
+
         playBtn.addEventListener('click', async () => {
             if (!audio.src) {
                 localAudioInput.click();
                 return;
             }
             if (audio.paused) {
+                userPaused = false;
                 try {
                     await audio.play();
                     playBtn.textContent = '⏸';
                 } catch (_) {
-                    lyricLine.textContent = 'Chưa tìm thấy file nhạc — kiểm tra thư mục audio/ hoặc bấm Nhạc máy';
+                    lyricLine.textContent = 'Không tìm thấy file nhạc — kiểm tra audio/ hoặc bấm Nhạc máy';
                 }
             } else {
+                userPaused = true;
                 audio.pause();
                 playBtn.textContent = '▶';
             }
@@ -585,10 +759,23 @@
             playlist.unshift({
                 id: `local-${Date.now()}`,
                 title: file.name,
+                artist: 'Nhạc từ máy',
+                cover: '',
                 src: url,
                 lyrics: [{ t: 0, text: 'Đang phát nhạc từ máy — hát theo nhịp nhé!' }]
             });
+            userPaused = false;
             loadTrack(0, true);
+        });
+
+        audio.addEventListener('play', () => {
+            widget.classList.add('playing');
+            playBtn.textContent = '⏸';
+        });
+
+        audio.addEventListener('pause', () => {
+            widget.classList.remove('playing');
+            playBtn.textContent = '▶';
         });
 
         audio.addEventListener('timeupdate', () => {
@@ -610,11 +797,38 @@
         });
 
         audio.addEventListener('ended', () => {
-            playBtn.textContent = '▶';
+            loadTrack(trackIdx + 1, true);
         });
+
+        async function tryAutoPlay() {
+            if (!audio.src) return;
+            try {
+                await audio.play();
+                playBtn.textContent = '⏸';
+            } catch (_) {
+                lyricLine.textContent = 'Chạm/click bất kỳ đâu để tự bật nhạc (do trình duyệt chặn autoplay)';
+            }
+        }
+
+        function armFirstInteractionPlay() {
+            const handler = async () => {
+                if (!userPaused && audio.paused && audio.src) {
+                    try {
+                        await audio.play();
+                        playBtn.textContent = '⏸';
+                    } catch (_) {}
+                }
+                window.removeEventListener('pointerdown', handler);
+                window.removeEventListener('keydown', handler);
+            };
+            window.addEventListener('pointerdown', handler, { once: true });
+            window.addEventListener('keydown', handler, { once: true });
+        }
 
         loadSavedOrder();
         loadTrack(0, false);
+        armFirstInteractionPlay();
+        tryAutoPlay();
     </script>
 </body>
 </html>
