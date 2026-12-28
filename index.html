@@ -31,9 +31,9 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
+            padding-bottom: 132px;
         }
 
-        /* Navbar */
         header {
             background-color: var(--bg-card);
             padding: 0.9rem 5%;
@@ -57,15 +57,9 @@
             gap: 8px;
         }
 
-        .logo span {
-            color: var(--blurple);
-        }
+        .logo span { color: var(--blurple); }
 
-        nav {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
+        nav { display: flex; flex-wrap: wrap; gap: 8px; }
 
         nav button {
             background: none;
@@ -85,7 +79,6 @@
             border-bottom-color: var(--blurple);
         }
 
-        /* Container */
         .container {
             flex: 1;
             width: 100%;
@@ -94,25 +87,10 @@
             padding: 2.5rem 20px;
         }
 
-        .hero {
-            text-align: center;
-            margin-bottom: 2.75rem;
-        }
+        .hero { text-align: center; margin-bottom: 2.75rem; }
+        .hero h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin-bottom: 0.85rem; line-height: 1.25; }
+        .hero p { color: var(--text-muted); font-size: 1.02rem; max-width: 720px; margin: 0 auto; }
 
-        .hero h1 {
-            font-size: clamp(1.8rem, 4vw, 2.5rem);
-            margin-bottom: 0.85rem;
-            line-height: 1.25;
-        }
-
-        .hero p {
-            color: var(--text-muted);
-            font-size: 1.02rem;
-            max-width: 720px;
-            margin: 0 auto;
-        }
-
-        /* Bot Cards Grid */
         .bot-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -120,9 +98,7 @@
         }
 
         @media (max-width: 768px) {
-            .bot-grid {
-                grid-template-columns: 1fr;
-            }
+            .bot-grid { grid-template-columns: 1fr; }
         }
 
         .bot-card {
@@ -142,168 +118,123 @@
             border-color: #4a4d55;
         }
 
-        .bot-header {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            margin-bottom: 14px;
-        }
-
+        .bot-header { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
         .bot-icon {
-            width: 52px;
-            height: 52px;
-            border-radius: 50%;
+            width: 52px; height: 52px; border-radius: 50%;
             background-color: var(--blurple);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; flex-shrink: 0;
         }
-
-        .bot-title h2 {
-            font-size: 1.25rem;
-            line-height: 1.3;
-        }
-
+        .bot-title h2 { font-size: 1.25rem; line-height: 1.3; }
         .badge {
             display: inline-block;
             background-color: rgba(35, 165, 90, 0.16);
             color: var(--green);
-            font-size: 0.75rem;
-            padding: 2px 8px;
-            border-radius: 999px;
-            font-weight: 700;
-            margin-top: 4px;
+            font-size: 0.75rem; padding: 2px 8px; border-radius: 999px;
+            font-weight: 700; margin-top: 4px;
         }
-
-        .bot-desc {
-            color: var(--text-muted);
-            font-size: 0.94rem;
-            margin-bottom: 16px;
-        }
-
-        .features {
-            list-style: none;
-            margin-bottom: 22px;
-            font-size: 0.9rem;
-            color: var(--text-main);
-        }
-
-        .features li {
-            position: relative;
-            padding-left: 20px;
-            margin-bottom: 7px;
-        }
-
-        .features li::before {
-            content: "✓";
-            position: absolute;
-            left: 0;
-            color: var(--green);
-            font-weight: 700;
-        }
+        .bot-desc { color: var(--text-muted); font-size: 0.94rem; margin-bottom: 16px; }
+        .features { list-style: none; margin-bottom: 22px; font-size: 0.9rem; }
+        .features li { position: relative; padding-left: 20px; margin-bottom: 7px; }
+        .features li::before { content: "✓"; position: absolute; left: 0; color: var(--green); font-weight: 700; }
 
         .invite-btn {
-            display: inline-block;
-            width: 100%;
-            text-align: center;
-            background-color: var(--blurple);
-            color: #fff;
-            text-decoration: none;
-            padding: 11px 16px;
-            border-radius: 8px;
-            font-weight: 700;
-            font-size: 0.95rem;
-            transition: background-color 0.2s;
+            display: inline-block; width: 100%; text-align: center;
+            background-color: var(--blurple); color: #fff; text-decoration: none;
+            padding: 11px 16px; border-radius: 8px; font-weight: 700; font-size: 0.95rem;
+            border: none; cursor: pointer; transition: background-color 0.2s;
         }
+        .invite-btn:hover { background-color: var(--blurple-hover); }
 
-        .invite-btn:hover {
-            background-color: var(--blurple-hover);
-        }
-
-        /* Legal & Support Box */
         .legal-box {
-            background-color: var(--bg-card);
-            padding: 32px;
-            border-radius: 12px;
-            border: 1px solid var(--border-subtle);
-            display: none;
+            background-color: var(--bg-card); padding: 32px; border-radius: 12px;
+            border: 1px solid var(--border-subtle); display: none;
         }
-
-        .legal-box.active {
-            display: block;
-        }
-
-        .legal-box h2 {
-            color: var(--text-main);
-            font-size: 1.5rem;
-            margin-bottom: 10px;
-            border-bottom: 1px solid var(--border-subtle);
-            padding-bottom: 12px;
-        }
-
-        .legal-box .updated-at {
-            color: var(--text-muted);
-            font-size: 0.88rem;
-            margin-bottom: 18px;
-        }
-
-        .legal-box h3 {
-            margin-top: 20px;
-            margin-bottom: 8px;
-            font-size: 1.1rem;
-            color: var(--text-main);
-        }
-
-        .legal-box p {
-            color: var(--text-muted);
-            margin-bottom: 12px;
-        }
-
-        .legal-box ul {
-            color: var(--text-muted);
-            margin-bottom: 14px;
-            padding-left: 22px;
-        }
-
-        .legal-box li {
-            margin-bottom: 6px;
-        }
+        .legal-box.active { display: block; }
+        .legal-box h2 { font-size: 1.5rem; margin-bottom: 10px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 12px; }
+        .legal-box .updated-at { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 18px; }
+        .legal-box h3 { margin-top: 20px; margin-bottom: 8px; font-size: 1.1rem; }
+        .legal-box p, .legal-box ul { color: var(--text-muted); margin-bottom: 12px; }
+        .legal-box ul { padding-left: 22px; }
+        .legal-box li { margin-bottom: 6px; }
 
         .support-link-box {
-            background-color: var(--bg-dark);
-            border: 1px solid var(--border-subtle);
-            padding: 20px;
-            border-radius: 10px;
-            margin: 20px 0;
+            background-color: var(--bg-dark); border: 1px solid var(--border-subtle);
+            padding: 20px; border-radius: 10px; margin: 20px 0;
         }
-
-        .support-link-box p {
-            color: var(--text-main);
-            font-size: 1rem;
-            margin-bottom: 14px;
-        }
-
-        .support-link-box a.text-link {
-            color: #8ea1e1;
-            text-decoration: underline;
-            word-break: break-all;
-        }
-
-        .invite-btn.btn-auto {
-            width: auto;
-            min-width: 240px;
-        }
+        .support-link-box a.text-link { color: #8ea1e1; text-decoration: underline; word-break: break-all; }
+        .invite-btn.btn-auto { width: auto; min-width: 240px; }
 
         footer {
-            text-align: center;
-            padding: 1.5rem 20px;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            border-top: 1px solid var(--bg-card);
-            margin-top: 2rem;
+            text-align: center; padding: 1.5rem 20px; color: var(--text-muted);
+            font-size: 0.9rem; border-top: 1px solid var(--bg-card); margin-top: 2rem;
         }
+
+        /* Music / Karaoke Dock */
+        .music-dock {
+            position: fixed;
+            left: 0; right: 0; bottom: 0;
+            background: rgba(30, 31, 34, 0.97);
+            backdrop-filter: blur(8px);
+            border-top: 1px solid var(--border-subtle);
+            z-index: 200;
+            padding: 10px 5%;
+        }
+
+        .music-bar {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .track-meta { min-width: 180px; flex: 1; }
+        .track-title { font-weight: 700; font-size: 0.95rem; }
+        .lyric-line { color: #8ea1e1; font-size: 0.85rem; min-height: 1.2em; }
+
+        .controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .ctrl-btn {
+            background: var(--bg-card); color: var(--text-main);
+            border: 1px solid var(--border-subtle); border-radius: 8px;
+            padding: 7px 11px; cursor: pointer; font-weight: 700; font-size: 0.88rem;
+        }
+        .ctrl-btn:hover:not(:disabled) { background: var(--bg-hover); }
+        .ctrl-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+        .seek-wrap { display: flex; align-items: center; gap: 8px; flex: 2; min-width: 220px; }
+        input[type="range"] { accent-color: var(--blurple); cursor: pointer; }
+        #seekBar { flex: 1; }
+        #volBar { width: 84px; }
+        .time-txt { font-size: 0.8rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+        .playlist-drawer {
+            max-width: 1120px;
+            margin: 10px auto 0;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 8px;
+            max-height: 220px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .playlist-drawer[hidden] { display: none; }
+        .pl-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 8px 10px;
+            border-radius: 8px;
+            background: var(--bg-dark);
+        }
+        .pl-item.active { border: 1px solid var(--blurple); }
+        .pl-title { flex: 1; cursor: pointer; font-size: 0.9rem; }
+        .pl-actions { display: flex; gap: 4px; }
     </style>
 </head>
 <body>
@@ -311,7 +242,7 @@
     <header>
         <div class="logo">🤖 <span>Bot</span> Nhà Làm</div>
         <nav aria-label="Điều hướng chính">
-            <button type="button" class="active" onclick="showTab('home', this)">Danh sách Bot</button>
+            <button type="button" class="active" aria-current="page" onclick="showTab('home', this)">Danh sách Bot</button>
             <button type="button" onclick="showTab('tos', this)">Điều khoản dịch vụ</button>
             <button type="button" onclick="showTab('privacy', this)">Chính sách bảo mật</button>
             <button type="button" onclick="showTab('support', this)">Hỗ trợ</button>
@@ -319,7 +250,6 @@
     </header>
 
     <main class="container">
-        <!-- TAB 1: DANH SÁCH BOT -->
         <section id="home" class="tab-content">
             <div class="hero">
                 <h1>Bộ Công Cụ Quản Lý &amp; Giải Trí Discord</h1>
@@ -327,7 +257,6 @@
             </div>
 
             <div class="bot-grid">
-                <!-- BOT 1: LITHIUM -->
                 <article class="bot-card">
                     <div>
                         <div class="bot-header">
@@ -348,7 +277,6 @@
                     <a href="https://discord.com/oauth2/authorize?client_id=1566329003361701898&permissions=8&integration_type=0&scope=bot" target="_blank" rel="noopener noreferrer" class="invite-btn">➕ Mời Lithium vào Server</a>
                 </article>
 
-                <!-- BOT 2: NHÀ CÁI KSHOP -->
                 <article class="bot-card">
                     <div>
                         <div class="bot-header">
@@ -369,7 +297,6 @@
                     <a href="https://discord.com/oauth2/authorize?client_id=1571506509270098020&permissions=139586824192&integration_type=0&scope=bot" target="_blank" rel="noopener noreferrer" class="invite-btn">➕ Mời Nhà Cái KSHOP vào Server</a>
                 </article>
 
-                <!-- BOT 3: COUNTING -->
                 <article class="bot-card">
                     <div>
                         <div class="bot-header">
@@ -390,7 +317,6 @@
                     <a href="https://discord.com/oauth2/authorize?client_id=1566295826760732733&permissions=2147551232&integration_type=0&scope=bot" target="_blank" rel="noopener noreferrer" class="invite-btn">➕ Mời Counting Bot vào Server</a>
                 </article>
 
-                <!-- BOT 4: FISHING -->
                 <article class="bot-card">
                     <div>
                         <div class="bot-header">
@@ -413,73 +339,73 @@
             </div>
         </section>
 
-        <!-- TAB 2: ĐIỀU KHOẢN DỊCH VỤ -->
         <section id="tos" class="legal-box">
             <h2>📜 Điều Khoản Dịch Vụ (Terms of Service)</h2>
             <p class="updated-at">Cập nhật lần cuối: Tháng 12 năm 2026</p>
-
             <h3>1. Chấp nhận điều khoản</h3>
-            <p>Bằng việc mời và sử dụng bất kỳ bot nào trong hệ thống (Lithium Bot, Nhà Cái KSHOP, Counting Bot, Fishing) vào máy chủ Discord của bạn, bạn đồng ý tuân thủ các điều khoản tại đây cũng như Điều khoản dịch vụ của Discord.</p>
-
+            <p>Bằng việc mời và sử dụng bất kỳ bot nào trong hệ thống vào máy chủ Discord của bạn, bạn đồng ý tuân thủ các điều khoản tại đây cũng như Điều khoản dịch vụ của Discord.</p>
             <h3>2. Quy định sử dụng hợp lệ</h3>
             <ul>
                 <li>Không sử dụng bot cho mục đích spam, phá hoại máy chủ, lạm dụng lỗi hoặc vi phạm pháp luật.</li>
                 <li>Không cố tình khai thác lỗ hổng, tấn công hoặc gây quá tải cho máy chủ vận hành bot.</li>
                 <li>Quản trị viên máy chủ chịu trách nhiệm phân quyền hợp lý khi sử dụng các lệnh quản lý và cấu hình.</li>
             </ul>
-
             <h3>3. Giới hạn trách nhiệm</h3>
-            <p>Chúng tôi duy trì hệ thống ổn định nhất có thể, tuy nhiên không chịu trách nhiệm đối với các gián đoạn dịch vụ do bảo trì, lỗi mạng hoặc thay đổi/sự cố từ phía Discord API.</p>
+            <p>Chúng tôi duy trì hệ thống ổn định nhất có thể, tuy nhiên không chịu trách nhiệm đối với các gián đoạn dịch vụ do bảo trì, lỗi mạng hoặc sự cố từ Discord API.</p>
         </section>
 
-        <!-- TAB 3: CHÍNH SÁCH BẢO MẬT -->
         <section id="privacy" class="legal-box">
             <h2>🔒 Chính Sách Bảo Mật (Privacy Policy)</h2>
             <p class="updated-at">Cập nhật lần cuối: Tháng 12 năm 2026</p>
-
             <h3>1. Dữ liệu chúng tôi lưu trữ</h3>
-            <p>Để các tính năng hoạt động đúng cấu hình theo từng server, hệ thống chỉ lưu các thông tin cần thiết:</p>
             <ul>
                 <li><strong>Server ID &amp; Channel ID:</strong> Lưu cài đặt ngôn ngữ, kênh log, kênh đếm số hoặc kênh trò chơi.</li>
-                <li><strong>User ID &amp; Dữ liệu tính năng:</strong> Lưu lịch sử Warn/Mute/Ban, điểm/lượt đếm số hoặc tiến độ trò chơi của người dùng trong server.</li>
+                <li><strong>User ID &amp; Dữ liệu tính năng:</strong> Lưu lịch sử Warn/Mute/Ban, điểm/lượt đếm số hoặc tiến độ trò chơi.</li>
             </ul>
-
             <h3>2. Cam kết bảo mật</h3>
-            <p>Chúng tôi không thu thập mật khẩu, email hay tin nhắn riêng tư ngoài phạm vi tính năng của bot, và không chia sẻ dữ liệu của bạn cho bên thứ ba.</p>
-
+            <p>Không thu thập mật khẩu, email hay tin nhắn riêng tư và không chia sẻ dữ liệu cho bên thứ ba.</p>
             <h3>3. Yêu cầu xóa dữ liệu</h3>
-            <p>Nếu bạn muốn xóa dữ liệu liên quan đến máy chủ của mình, hãy kick bot khỏi server hoặc liên hệ qua kênh Hỗ trợ để được hỗ trợ xử lý.</p>
+            <p>Kick bot khỏi server hoặc liên hệ kênh Hỗ trợ để yêu cầu xóa dữ liệu.</p>
         </section>
 
-        <!-- TAB 4: HỖ TRỢ -->
         <section id="support" class="legal-box">
             <h2>💬 Trung Tâm Hỗ Trợ</h2>
-            <p>Nếu bạn gặp lỗi trong quá trình sử dụng, cần hướng dẫn cài đặt hoặc muốn góp ý tính năng cho hệ thống Bot Nhà Làm, hãy tham gia máy chủ hỗ trợ bên dưới.</p>
-
+            <p>Tham gia máy chủ hỗ trợ để nhận hướng dẫn cài đặt hoặc góp ý tính năng.</p>
             <div class="support-link-box">
-                <p>
-                    <strong>Discord Hỗ Trợ:</strong>
-                    <a href="https://discord.gg/DNAtpnk4sP" target="_blank" rel="noopener noreferrer" class="text-link">
-                        Vào server để được hỗ trợ
-                    </a>
-                </p>
-                <a href="https://discord.gg/DNAtpnk4sP" target="_blank" rel="noopener noreferrer" class="invite-btn btn-auto">
-                    🚀 Tham gia Discord Hỗ Trợ
-                </a>
+                <p><strong>Discord Hỗ Trợ:</strong> <a href="https://discord.gg/DNAtpnk4sP" target="_blank" rel="noopener noreferrer" class="text-link">Vào server để được hỗ trợ</a></p>
+                <a href="https://discord.gg/DNAtpnk4sP" target="_blank" rel="noopener noreferrer" class="invite-btn btn-auto">🚀 Tham gia Discord Hỗ Trợ</a>
             </div>
-
-            <h3>Các vấn đề thường được hỗ trợ:</h3>
-            <ul>
-                <li>Hướng dẫn cấp quyền (Permissions) để bot hoạt động đầy đủ chức năng.</li>
-                <li>Xử lý lỗi phân quyền, thiếu quyền ở kênh hoặc cấu hình lệnh Slash Command (<code>/</code>).</li>
-                <li>Hỗ trợ kiểm tra hoặc xóa dữ liệu máy chủ theo Chính sách bảo mật.</li>
-            </ul>
         </section>
     </main>
 
-    <footer>
-        © 2026 Bot Nhà Làm • Developed by Itz_Khang
-    </footer>
+    <footer>© 2026 Bot Nhà Làm • Developed by Itz_Khang</footer>
+
+    <aside class="music-dock" aria-label="Trình phát nhạc">
+        <div class="music-bar">
+            <div class="track-meta">
+                <div class="track-title" id="trackTitle">🎤 Chọn nhạc để hát</div>
+                <div class="lyric-line" id="lyricLine">Thêm file MP3 vào repo (ví dụ audio/beat1.mp3) hoặc bấm Nhạc máy</div>
+            </div>
+            <div class="controls">
+                <button type="button" class="ctrl-btn" id="prevBtn" title="Bài trước">⏮</button>
+                <button type="button" class="ctrl-btn" id="playBtn" title="Phát/Tạm dừng">▶</button>
+                <button type="button" class="ctrl-btn" id="nextBtn" title="Bài tiếp">⏭</button>
+                <button type="button" class="ctrl-btn" id="toggleListBtn" title="Danh sách nhạc">📃</button>
+                <label class="ctrl-btn" style="display:inline-flex;align-items:center;gap:4px;">
+                    📂 Nhạc máy
+                    <input type="file" id="localAudioInput" accept="audio/*" hidden>
+                </label>
+            </div>
+            <div class="seek-wrap">
+                <span class="time-txt" id="curTime">0:00</span>
+                <input type="range" id="seekBar" min="0" max="100" value="0" step="0.1">
+                <span class="time-txt" id="durTime">0:00</span>
+                <input type="range" id="volBar" min="0" max="1" step="0.05" value="0.8" title="Âm lượng">
+            </div>
+        </div>
+        <div class="playlist-drawer" id="playlistDrawer" hidden></div>
+        <audio id="audioPlayer" preload="metadata"></audio>
+    </aside>
 
     <script>
         function showTab(tabId, btnElement) {
@@ -489,21 +415,206 @@
 
             homeSection.style.display = 'none';
             legalBoxes.forEach((box) => box.classList.remove('active'));
-            buttons.forEach((btn) => btn.classList.remove('active'));
+            buttons.forEach((btn) => {
+                btn.classList.remove('active');
+                btn.removeAttribute('aria-current');
+            });
 
             if (tabId === 'home') {
                 homeSection.style.display = 'block';
             } else {
                 const targetBox = document.getElementById(tabId);
-                if (targetBox) {
-                    targetBox.classList.add('active');
-                }
+                if (targetBox) targetBox.classList.add('active');
             }
 
             if (btnElement) {
                 btnElement.classList.add('active');
+                btnElement.setAttribute('aria-current', 'page');
             }
         }
+
+        const STORAGE_KEY = 'bot_nha_lam_playlist_v1';
+
+        const playlist = [
+            {
+                id: 'demo-1',
+                title: 'Beat Demo 1 (audio/beat1.mp3)',
+                src: 'audio/beat1.mp3',
+                lyrics: [
+                    { t: 0, text: '♪ Sẵn sàng vào nhịp — bật beat và hát nhé ♪' },
+                    { t: 8, text: 'Đặt file MP3 vào thư mục audio/ trong repo GitHub' }
+                ]
+            },
+            {
+                id: 'demo-2',
+                title: 'Beat Demo 2 (audio/beat2.mp3)',
+                src: 'audio/beat2.mp3',
+                lyrics: [
+                    { t: 0, text: '♪ Track 2 — dùng nút 📃 để đổi thứ tự bài ♪' }
+                ]
+            }
+        ];
+
+        const audio = document.getElementById('audioPlayer');
+        const playBtn = document.getElementById('playBtn');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const toggleListBtn = document.getElementById('toggleListBtn');
+        const playlistDrawer = document.getElementById('playlistDrawer');
+        const seekBar = document.getElementById('seekBar');
+        const volBar = document.getElementById('volBar');
+        const curTime = document.getElementById('curTime');
+        const durTime = document.getElementById('durTime');
+        const trackTitle = document.getElementById('trackTitle');
+        const lyricLine = document.getElementById('lyricLine');
+        const localAudioInput = document.getElementById('localAudioInput');
+
+        let trackIdx = 0;
+        let currentLyrics = playlist[0].lyrics;
+
+        const fmt = (s) => {
+            if (!Number.isFinite(s)) return '0:00';
+            const m = Math.floor(s / 60);
+            const sec = Math.floor(s % 60).toString().padStart(2, '0');
+            return `${m}:${sec}`;
+        };
+
+        function saveOrder() {
+            try {
+                const persistent = playlist.filter((item) => item.src && !item.src.startsWith('blob:'));
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(persistent));
+            } catch (_) {}
+        }
+
+        function loadSavedOrder() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const saved = JSON.parse(raw);
+                if (!Array.isArray(saved) || !saved.length) return;
+                const byId = new Map(playlist.map((p) => [p.id, p]));
+                const ordered = [];
+                for (const s of saved) {
+                    if (byId.has(s.id)) {
+                        ordered.push(byId.get(s.id));
+                        byId.delete(s.id);
+                    }
+                }
+                for (const rest of byId.values()) ordered.push(rest);
+                if (ordered.length) playlist.splice(0, playlist.length, ...ordered);
+            } catch (_) {}
+        }
+
+        function loadTrack(index, autoPlay = false) {
+            trackIdx = (index + playlist.length) % playlist.length;
+            const item = playlist[trackIdx];
+            trackTitle.textContent = `🎤 ${item.title}`;
+            currentLyrics = item.lyrics || [];
+            lyricLine.textContent = currentLyrics[0]?.text || '';
+            if (item.src) {
+                audio.src = item.src;
+                if (autoPlay) {
+                    audio.play().then(() => { playBtn.textContent = '⏸'; }).catch(() => {});
+                }
+            }
+            if (!playlistDrawer.hidden) renderPlaylist();
+        }
+
+        function moveTrack(from, to) {
+            if (to < 0 || to >= playlist.length || from === to) return;
+            const currentItem = playlist[trackIdx];
+            const [moved] = playlist.splice(from, 1);
+            playlist.splice(to, 0, moved);
+            trackIdx = Math.max(0, playlist.indexOf(currentItem));
+            saveOrder();
+            renderPlaylist();
+        }
+
+        function renderPlaylist() {
+            playlistDrawer.innerHTML = '';
+            playlist.forEach((item, i) => {
+                const row = document.createElement('div');
+                row.className = `pl-item ${i === trackIdx ? 'active' : ''}`;
+                row.innerHTML = `
+                    <span class="pl-title">${i + 1}. ${item.title}</span>
+                    <span class="pl-actions">
+                        <button type="button" class="ctrl-btn" ${i === 0 ? 'disabled' : ''}>▲</button>
+                        <button type="button" class="ctrl-btn" ${i === playlist.length - 1 ? 'disabled' : ''}>▼</button>
+                    </span>
+                `;
+                row.querySelector('.pl-title').addEventListener('click', () => {
+                    loadTrack(i, true);
+                });
+                const [upBtn, downBtn] = row.querySelectorAll('.pl-actions button');
+                upBtn.addEventListener('click', () => moveTrack(i, i - 1));
+                downBtn.addEventListener('click', () => moveTrack(i, i + 1));
+                playlistDrawer.appendChild(row);
+            });
+        }
+
+        playBtn.addEventListener('click', async () => {
+            if (!audio.src) {
+                localAudioInput.click();
+                return;
+            }
+            if (audio.paused) {
+                try {
+                    await audio.play();
+                    playBtn.textContent = '⏸';
+                } catch (_) {
+                    lyricLine.textContent = 'Chưa tìm thấy file nhạc — kiểm tra thư mục audio/ hoặc bấm Nhạc máy';
+                }
+            } else {
+                audio.pause();
+                playBtn.textContent = '▶';
+            }
+        });
+
+        prevBtn.addEventListener('click', () => loadTrack(trackIdx - 1, !audio.paused));
+        nextBtn.addEventListener('click', () => loadTrack(trackIdx + 1, !audio.paused));
+
+        toggleListBtn.addEventListener('click', () => {
+            playlistDrawer.hidden = !playlistDrawer.hidden;
+            if (!playlistDrawer.hidden) renderPlaylist();
+        });
+
+        localAudioInput.addEventListener('change', (e) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            const url = URL.createObjectURL(file);
+            playlist.unshift({
+                id: `local-${Date.now()}`,
+                title: file.name,
+                src: url,
+                lyrics: [{ t: 0, text: 'Đang phát nhạc từ máy — hát theo nhịp nhé!' }]
+            });
+            loadTrack(0, true);
+        });
+
+        audio.addEventListener('timeupdate', () => {
+            if (!audio.duration) return;
+            seekBar.value = (audio.currentTime / audio.duration) * 100;
+            curTime.textContent = fmt(audio.currentTime);
+            durTime.textContent = fmt(audio.duration);
+            const active = [...currentLyrics].reverse().find((l) => audio.currentTime >= l.t);
+            if (active) lyricLine.textContent = active.text;
+        });
+
+        seekBar.addEventListener('input', () => {
+            if (!audio.duration) return;
+            audio.currentTime = (seekBar.value / 100) * audio.duration;
+        });
+
+        volBar.addEventListener('input', () => {
+            audio.volume = Number(volBar.value);
+        });
+
+        audio.addEventListener('ended', () => {
+            playBtn.textContent = '▶';
+        });
+
+        loadSavedOrder();
+        loadTrack(0, false);
     </script>
 </body>
 </html>
